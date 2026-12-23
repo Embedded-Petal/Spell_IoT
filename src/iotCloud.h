@@ -33,6 +33,7 @@ public:
 
   String ssid, password, deviceToken;
 
+  void begin(String token);
   void begin(String ssid, String password, String token);
   void loop();
   void autoRun();
@@ -47,7 +48,6 @@ public:
 
   // CALLBACK
   void registerPin(String pin, PinCallback cb);
-  void writeRawWS(String pin, String value);
   void storeMemoryString(String keyss, String values);
   void storeMemoryInt(String keyss, int values);
   void updates(String url);
@@ -58,8 +58,9 @@ private:
   void sendSTOMP(String f);
   void connectWiFi();
   void connectWS();
-  static void tick();
-  void loopInternal();
+  bool isEthReady();
+  bool isWifiReady();
+  bool isNetworkReady();
   int pinIndex(String pin);
 
   bool isHexColor(String v);
@@ -67,8 +68,6 @@ private:
 
   static void wsEvent(WStype_t type, uint8_t *payload, size_t length);
 
-  int _lastWriteValue[500];
-  String _lastWriteString[500];
   RGB _lastRGB[500];
   String urlEncode(const String &value);
 };
